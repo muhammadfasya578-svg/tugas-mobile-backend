@@ -67,7 +67,12 @@ class ProdukController extends Controller
      */
     public function destroy(Produk $produk)
     {
-        $produk->delete();
+        try {
+            $produk->delete();
+        } catch (\Illuminate\Database\QueryException $e) {
+            return response()->json(['error' => 'Produk ini tidak dapat dihapus karena memiliki transaksi terkait.'], 409);
+        }
+
         return response()->json(null, 204);
     }
 }

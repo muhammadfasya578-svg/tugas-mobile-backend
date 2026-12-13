@@ -48,7 +48,12 @@ class MetodePembayaranController extends Controller
      */
     public function destroy(MetodePembayaran $metodePembayaran)
     {
-        $metodePembayaran->delete();
+        try{
+            $metodePembayaran->delete();
+        }catch(\Illuminate\Database\QueryException $e){
+            return response()->json(['error' => 'Metode Pembayaran ini tidak dapat dihapus karena memiliki transaksi terkait.'], 409);
+        }
+
         return response()->json(null, 204);
     }
 }

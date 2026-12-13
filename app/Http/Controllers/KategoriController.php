@@ -61,7 +61,16 @@ class KategoriController extends Controller
      */
     public function destroy(Kategori $kategori)
     {
+       
+    try {
         $kategori->delete();
-        return response()->json(null, 204);
+    } catch (\Illuminate\Database\QueryException $e) {
+        return response()->json([
+            'message' => 'Kategori masih dipakai produk, tidak bisa dihapus',
+        ], 409);
     }
+
+    return response()->json(null, 204);
 }
+    }
+

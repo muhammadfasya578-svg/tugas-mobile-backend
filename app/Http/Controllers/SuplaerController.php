@@ -48,7 +48,10 @@ class SuplaerController extends Controller
      */
     public function destroy(Suplaer $suplaer)
     {
-        $suplaer->delete();
-        return response()->json(null, 204);
+        try {
+            $suplaer->delete();
+        } catch (\Illuminate\Database\QueryException $e) {
+            return response()->json(['error' => 'Suplaer ini tidak dapat dihapus karena memiliki produk terkait.'], 409);
+        }
     }
 }
